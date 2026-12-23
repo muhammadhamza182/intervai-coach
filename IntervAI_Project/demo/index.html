@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IntervAI | Interactive Sample Walkthrough</title>
+  <meta name="description" content="Explore the IntervAI final-year project's candidate workflow through synthetic examples.">
+  <style>
+    :root{font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18243d;background:#f5f7fc;--blue:#305cde;--purple:#7545d9;--border:#e0e6f2;--muted:#566680;--green:#087b60}
+    *{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}a{color:var(--blue)}.notice{padding:10px 20px;background:#fff5dc;color:#6c4b03;border-bottom:1px solid #f0d99e;text-align:center;font-size:13px}.top{background:white;border-bottom:1px solid var(--border)}.top-inner{max-width:1220px;margin:auto;padding:18px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:22px}.mark{background:linear-gradient(145deg,var(--blue),var(--purple));color:white;border-radius:13px;width:43px;height:43px;display:grid;place-items:center;letter-spacing:-.06em}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.back{text-decoration:none;font-size:14px;font-weight:650}.shell{max-width:1220px;margin:30px auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}.sidebar{min-width:0;background:white;border:1px solid var(--border);border-radius:20px;padding:16px;align-self:start}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;text-align:left;gap:12px;border:0;background:transparent;color:#43516b;border-radius:12px;padding:12px 10px;font-weight:600;font-size:14px}.nav button:hover{background:#f0f4ff}.nav button.active{background:#eaf0ff;color:#284fc3}.step{font-size:11px;min-width:25px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#eef1f6;color:#687792}.nav button.active .step{background:#305cde;color:white}.sidebar h2{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 14px 10px}.sidebar .description{font-size:13px;color:var(--muted);margin:18px 10px 0}.main{min-width:0}.hero{padding:30px;border-radius:20px;background:linear-gradient(110deg,#244dbd,#6e45bd);color:white;box-shadow:0 9px 28px #3757bc20;margin-bottom:20px}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:0 0 12px;letter-spacing:-.045em}.hero p{max-width:620px;color:#f1f3ff;margin:0}.hero .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#d7e3ff;font-weight:700;margin-bottom:13px}.card{border:1px solid var(--border);background:white;border-radius:17px;padding:22px;min-width:0}.card h2,.card h3{margin:0 0 8px;letter-spacing:-.025em;line-height:1.35}.card h2{font-size:22px}.card h3{font-size:17px}.card p{margin:6px 0;color:var(--muted)}.grid{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{font-size:30px;line-height:1.2;font-weight:800;color:var(--blue);margin-top:8px}.muted{color:var(--muted);font-size:13px}.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em}.badge{font-size:12px;font-weight:700;color:var(--green);background:#dbf5ed;border-radius:100px;padding:4px 8px;display:inline-block}.btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:650;display:inline-flex;justify-content:center;align-items:center;gap:6px;text-decoration:none}.btn:hover{background:#2348ba}.btn.secondary{background:white;color:var(--blue);border:1px solid #bac9f1}.btn.secondary:hover{background:#f1f5ff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.bar{height:9px;background:#e9eef6;border-radius:10px;overflow:hidden;margin:8px 0 16px}.bar span{display:block;background:linear-gradient(90deg,#305cde,#7950d7);height:100%;border-radius:10px}.sample{border:1px dashed #c4cce1;border-radius:12px;padding:16px;background:#fafbff;margin-top:12px}.sample strong{display:block}.sample li{margin:6px 0}.details{padding-top:14px;margin-top:14px;border-top:1px solid var(--border)}.question{font-size:20px;font-weight:700;margin:14px 0}.choice{display:block;width:100%;text-align:left;border:1px solid #cdd8eb;border-radius:10px;background:white;padding:12px 14px;color:#24334c;margin:9px 0}.choice:hover{border-color:var(--blue);background:#f4f6ff}.choice.selected{border-color:var(--blue);background:#eaf0ff;box-shadow:0 0 0 1px var(--blue)}.choice.correct{border-color:#218751;background:#e8f8ee}.choice.wrong{border-color:#d24b4b;background:#fff0f0}.result{padding:14px;background:#eef4ff;border-radius:11px;margin-top:14px}.hidden{display:none!important}.timeline{display:grid;gap:10px;margin-top:15px}.timeline div{padding:14px 16px;border:1px solid var(--border);border-radius:12px}.timeline strong{display:block}.stack{display:grid;gap:15px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{font-size:12px;border-radius:100px;background:#eef2fa;color:#3e5274;padding:5px 10px}.section-title{margin:0 0 16px;font-size:25px;letter-spacing:-.035em}.reset{border:0;background:transparent;color:var(--muted);font-size:13px;padding:12px 10px}.reset:hover{text-decoration:underline}.footer{max-width:1220px;margin:25px auto;padding:0 24px 25px;color:var(--muted);font-size:13px}.hint{border-left:3px solid #7894e8;padding:7px 11px;background:#f4f7ff;margin:14px 0;color:#3d527d;font-size:14px}.resume-name{font-size:20px;margin:0}.mini{font-size:12px}.progress-note{font-size:13px;color:var(--muted)}:focus-visible{outline:3px solid #8c9eff;outline-offset:3px}
+    @media(max-width:830px){.shell{display:block;margin:18px auto;padding:0 15px}.sidebar{margin-bottom:17px}.nav{display:flex;overflow:auto;padding-bottom:4px}.nav button{flex:none;white-space:nowrap;padding:9px}.sidebar h2,.sidebar .description{display:none}.sidebar{padding:8px}.top-inner{padding:14px}.hero{padding:24px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.grid,.grid.three{grid-template-columns:1fr}.top-inner{gap:8px}.brand{font-size:18px}.hero{padding:21px}.card{padding:18px}.back{font-size:12px}.nav button{font-size:13px}.notice{font-size:12px}}
+  </style>
+</head>
+<body>
+  <div class="notice"><strong>Sample-data walkthrough:</strong> an educational demonstration of the FYP workflow, not the live AI backend. No uploads, camera, microphone, accounts or payments.</div>
+  <header class="top"><div class="top-inner"><div class="brand"><span class="mark">IA</span><div>IntervAI Coach<small>FYP · Interactive walkthrough</small></div></div><a class="back" href="../">← Back to portfolio</a></div></header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Walkthrough navigation">
+      <h2>Explore workflow</h2>
+      <nav class="nav" id="navigation">
+        <button type="button" data-page="overview"><span class="step">01</span> Overview</button>
+        <button type="button" data-page="resume"><span class="step">02</span> Resume analysis</button>
+        <button type="button" data-page="quiz"><span class="step">03</span> Technical quiz</button>
+        <button type="button" data-page="interview"><span class="step">04</span> AI interview</button>
+        <button type="button" data-page="report"><span class="step">05</span> Progress report</button>
+        <button type="button" data-page="recruiter"><span class="step">06</span> Recruiter view</button>
+      </nav>
+      <div class="description">Follow a fictional candidate through each stage. All example scores and written feedback are illustrative.</div>
+      <button class="reset" id="reset" type="button">Reset walkthrough</button>
+    </aside>
+    <main class="main" id="main" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <footer class="footer">IntervAI · Team final-year project · Muhammad Hamza's contribution: AI interview module. This walkthrough uses synthetic data and is not for hiring decisions.</footer>
+<script>
+"use strict";
+const main=document.getElementById("main");
+const tabs=[...document.querySelectorAll("[data-page]")];
+let state;
+const questions=[
+ {q:"Which HTTP method is normally used to retrieve data from a REST API?",options:["POST","GET","PATCH","DELETE"],correct:1,why:"GET requests a representation of a resource without modifying it."},
+ {q:"What is the main purpose of a database index?",options:["Encrypt database records","Replace foreign keys","Improve query lookup speed","Make all columns unique"],correct:2,why:"Indexes can improve reads by helping the database locate relevant rows."},
+ {q:"Why is a validation set useful in a machine-learning project?",options:["To assess model performance during development","To replace the training dataset","To guarantee perfect production accuracy","To store UI assets"],correct:0,why:"Validation data helps evaluate and tune a model before evaluating on a separate test set."},
+ {q:"In React, what does component state represent?",options:["A server's entire database","Only external stylesheets","A permanent browser cookie","Data that can change and affect rendering"],correct:3,why:"State holds changing component data and updates can trigger a render."}
+];
+const reset=()=>{state={page:"overview",resume:false,answers:Array(questions.length).fill(null),submitted:false,question:0,interview:false};};
+reset();
+const bar=(n)=>'<div class="bar"><span style="width:'+n+'%"></span></div>';
+const button=(label,action,secondary=false)=>'<button class="btn'+(secondary?' secondary':'')+'" type="button" data-action="'+action+'">'+label+'</button>';
+const metric=(label,value,desc)=>'<article class="card"><div class="label">'+label+'</div><div class="metric">'+value+'</div><p class="muted">'+desc+'</p></article>';
+const hero=(label,title,desc)=>'<div class="hero"><div class="eyebrow">'+label+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>';
+function quizScore(){return state.submitted?Math.round(100*state.answers.filter((a,i)=>a===questions[i].correct).length/questions.length):null;}
+function render(){
+ tabs.forEach(b=>{const active=b.dataset.page===state.page;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ let html="";
+ switch(state.page){
+ case "overview":
+  html=hero("Career readiness platform","From resume to interview.","IntervAI Coach combines resume feedback, role-based quizzes and mock interviews into a structured learning journey. Explore an illustrative candidate workflow below.")+
+  '<div class="grid three">'+metric("Sample resume",state.resume?"82%":"Not reviewed","Illustrative score")+metric("Sample quiz",state.submitted?quizScore()+"%":"Not taken","Calculated from your choices")+metric("Sample interview",state.interview?"78%":"Not viewed","Illustrative report")+'</div>'+
+  '<article class="card" style="margin-top:15px"><h2>What the original application does</h2><div class="timeline"><div><strong>Analyze a resume</strong><span class="muted">Extract PDF content and evaluate role fit, writing and skills.</span></div><div><strong>Practice role-based questions</strong><span class="muted">Generate a quiz based on role and experience.</span></div><div><strong>Mock interview</strong><span class="muted">The original backend combines speech-to-text, ML, reference-keyword scoring and semantic similarity.</span></div><div><strong>Review progress</strong><span class="muted">Feedback, cooldowns and an optional profile-publication workflow.</span></div></div><div class="actions">'+button("Begin walkthrough","go-resume")+'</div></article>';break;
+ case "resume":
+  html=hero("Stage 1","Resume analysis","Review a fictional entry-level software developer resume. The results shown here are predetermined examples, not an actual AI analysis.")+
+  '<div class="grid"><article class="card"><div class="label">SYNTHETIC SAMPLE RESUME</div><h2 class="resume-name">Demo Candidate</h2><p>Entry-level Software Developer</p><div class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">Django</span><span class="chip">SQL</span></div><div class="sample"><strong>Sample project</strong><p>Built a REST API and a React interface for a study planner, with basic database CRUD operations.</p></div><div class="actions">'+button(state.resume?"View sample result again":"Analyze sample resume","analyze-resume")+'</div></article>'+
+  '<article class="card"><h2>Sample assessment</h2>'+(state.resume?'<div class="badge">Example threshold met</div><div class="metric">82%</div>'+bar(82)+'<h3>Strengths</h3><p>Relevant programming skills and a clear project description.</p><div class="details"><h3>Improvement opportunities</h3><p>Describe testing, measurable outcomes and deployment experience.</p></div><div class="actions">'+button("Continue to quiz","go-quiz")+'</div>':'<p>Click Analyze sample resume to reveal an example of the report.</p>')+'</article></div>';break;
+ case "quiz":{
+  const i=state.question,q=questions[i],answer=state.answers[i];
+  html=hero("Stage 2","Technical knowledge quiz","Try four short, original sample questions. Your score is calculated from the choices you select; the full FYP has a much larger, role-specific question bank.")+'<article class="card"><div class="label">Question '+(i+1)+' of '+questions.length+'</div>'+bar((i+1)/questions.length*100)+'<div class="question">'+q.q+'</div>'+
+  q.options.map((opt,k)=>'<button type="button" class="choice '+(state.submitted?(k===q.correct?"correct":answer===k?"wrong":""):answer===k?"selected":"")+'" data-answer="'+k+'" '+(state.submitted?"disabled":"")+'>'+opt+'</button>').join("")+
+  (state.submitted?'<div class="result"><strong>'+ (answer===q.correct?"Correct":"Correct answer: "+q.options[q.correct])+'</strong><div>'+q.why+'</div></div>':'')+
+  '<div class="actions">'+(i>0?button("Previous","quiz-prev",true):"")+(i<questions.length-1?button("Next question","quiz-next"):state.submitted?button("View interview example","go-interview"):button("Submit quiz","quiz-submit"))+'</div>'+
+  (state.submitted?'<div class="details"><div class="metric">'+quizScore()+'%</div><div class="muted">Score across '+questions.length+' sample questions.</div></div>':'<p class="progress-note">'+state.answers.filter(a=>a!==null).length+' of '+questions.length+' answered</p>')+'</article>';break;}
+ case "interview":
+  html=hero("Stage 3 · Muhammad Hamza’s primary contribution","Mock interview workflow","The original module generates role- and experience-based questions, transcribes spoken responses, evaluates answer quality and produces actionable feedback. This version uses a fixed example instead of recording or scoring your voice.")+
+  '<div class="grid"><article class="card"><div class="label">Example technical question</div><div class="question">How would you optimize a slow Django REST API?</div><div class="sample"><strong>Illustrative spoken-answer transcript</strong><p>“I would profile the slow endpoint, inspect query counts, use select_related for foreign keys and prefetch_related for collections, add indexes based on query plans, and cache expensive responses where appropriate.”</p></div><div class="actions">'+button(state.interview?"Show sample feedback again":"Show sample feedback","show-interview")+'</div></article>'+
+  '<article class="card"><h2>Example feedback</h2>'+(state.interview?'<div class="badge">Illustrative report</div><div class="metric">78%</div>'+bar(78)+'<p><strong>Reference concepts:</strong> profiling, indexes, caching, query optimization.</p><p><strong>Improvement:</strong> explain cache invalidation, test latency before and after changes, and mention pagination.</p><div class="hint">The full app also records practice-session attention signals. Such signals are not validated measures of job suitability and are not used here.</div><div class="actions">'+button("See progress report","go-report")+'</div>':'<p>Reveal the predetermined example feedback to explore the original report concept.</p>')+'</article></div>';break;
+ case "report":
+  html=hero("Stage 4","Progress and improvement","See the distinction between calculated quiz results and illustrative model output. Resume and interview scores are example data.")+
+  '<div class="grid three">'+metric("Resume example",state.resume?"82%":"Not viewed","Fixed sample score")+metric("Quiz score",state.submitted?quizScore()+"%":"Not completed","Computed locally")+metric("Interview example",state.interview?"78%":"Not viewed","Fixed sample score")+'</div><article class="card" style="margin-top:15px"><h2>Suggested learning plan</h2><div class="timeline"><div><strong>Strengthen technical depth</strong><span class="muted">Practice query performance, indexes and testing.</span></div><div><strong>Improve interview structure</strong><span class="muted">Use clear examples and explain technical trade-offs.</span></div><div><strong>Refine project descriptions</strong><span class="muted">Document measurable outcomes, testing and architecture.</span></div></div><div class="actions">'+button("Explore recruiter view","go-recruiter")+'</div></article>';break;
+ case "recruiter":
+  html=hero("Stage 5","Published profile workflow","The original app supports a candidate-controlled publication step and a recruiter-facing search experience. Here is a fictional profile with no private information or real hiring recommendation.")+
+  '<article class="card"><div class="badge">Fictional profile</div><h2>Demo Candidate</h2><p>Entry-level Software Developer</p><div class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">Django REST</span><span class="chip">PostgreSQL</span></div><div class="details"><h3>Sample project</h3><p>Study planner application with CRUD API, responsive UI and database integration.</p></div><div class="details"><h3>Privacy controls</h3><p>Personal contact information is hidden. No real candidate data, payment details or hiring decisions are present in this demo.</p></div><div class="actions">'+button("Return to overview","go-overview",true)+'</div></article>';break;
+ }
+ main.innerHTML=html;
+}
+function go(p){state.page=p;render();main.focus({preventScroll:true});window.scrollTo({top:0,behavior:"auto"});}
+tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.getElementById("reset").addEventListener("click",()=>{reset();go("overview")});
+main.addEventListener("click",event=>{
+ const target=event.target.closest("button");
+ if(!target)return;
+ if(target.hasAttribute("data-answer")&&!state.submitted){state.answers[state.question]=Number(target.dataset.answer);render();return;}
+ const action=target.dataset.action||"";
+ if(action.startsWith("go-")){go(action.slice(3));return;}
+ if(action==="analyze-resume"){state.resume=true;render();}
+ else if(action==="show-interview"){state.interview=true;render();}
+ else if(action==="quiz-prev"){state.question=Math.max(0,state.question-1);render();}
+ else if(action==="quiz-next"){state.question=Math.min(questions.length-1,state.question+1);render();}
+ else if(action==="quiz-submit"){
+   const missing=state.answers.indexOf(null);
+   if(missing>=0){state.question=missing;render();const box=document.createElement("div");box.className="hint";box.textContent="Please answer this question before submitting.";main.querySelector(".card").prepend(box);return;}
+   state.submitted=true;state.question=0;render();
+ }
+});
+render();
+</script>
+</body>
+</html>
